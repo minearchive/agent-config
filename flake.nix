@@ -3,6 +3,23 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+
+    omp-throughput = {
+      url = "github:kajeagentspi/omp-throughput";
+      flake = false;
+    };
+    pi-better-render = {
+      url = "github:JeffeyChou/pi-better-render";
+      flake = false;
+    };
+    pi-subagents = {
+      url = "github:tintinweb/pi-subagents";
+      flake = false;
+    };
+    pi-web-access = {
+      url = "github:nicobailon/pi-web-access";
+      flake = false;
+    };
   };
 
   outputs =

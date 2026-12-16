@@ -13,9 +13,77 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "omp-throughput": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784829086,
+        "narHash": "sha256-KdGzUp0LZeeJLcx2ISefluyb4qjff1GmoEBiNPrHbJw=",
+        "owner": "kajeagentspi",
+        "repo": "omp-throughput",
+        "rev": "6fff81cc783fd21a81ded1e6ba5c03e2ae359624",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kajeagentspi",
+        "repo": "omp-throughput",
+        "type": "github"
+      }
+    },
+    "pi-better-render": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796442310,
+        "narHash": "sha256-y1qcm/99R5PvNwF5UOH4EgBM1UVMjmsl5eMsG/VbPko=",
+        "owner": "JeffeyChou",
+        "repo": "pi-better-render",
+        "rev": "4f9b55b9e31b79fe03d39842183a4f72c27ec75a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JeffeyChou",
+        "repo": "pi-better-render",
+        "type": "github"
+      }
+    },
+    "pi-subagents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797172850,
+        "narHash": "sha256-go/cMmSWcXmHA4kdDP5js1g/E9Qx3EiXZCCxxVzvseo=",
+        "owner": "tintinweb",
+        "repo": "pi-subagents",
+        "rev": "932d68939b89f6c2a2fa05b1e3d880870aa51fc7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tintinweb",
+        "repo": "pi-subagents",
+        "type": "github"
+      }
+    },
+    "pi-web-access": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795652279,
+        "narHash": "sha256-g92Z6HdeKAfk9z06OcVCFILmUSN4N0S7UudSvlX6aBY=",
+        "owner": "nicobailon",
+        "repo": "pi-web-access",
+        "rev": "4427fb2044adcd176ced091dc82ff787f3b039ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nicobailon",
+        "repo": "pi-web-access",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "omp-throughput": "omp-throughput",
+        "pi-better-render": "pi-better-render",
+        "pi-subagents": "pi-subagents",
+        "pi-web-access": "pi-web-access"
       }
     }
   },
