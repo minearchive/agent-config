@@ -100,14 +100,35 @@
               fail=0
               err() { echo "error: $1" >&2; fail=1; }
 
+              # 途中で終了する awk/sed と tr/grep をパイプで繋ぐと、stdenv の pipefail 下で
+              # 書き込み側が SIGPIPE (Broken pipe) になり得るので、解析はパイプなしで行う。
               for s in "$root"/skills/*; do
                 name=$(basename "$s")
                 if [ ! -f "$s/SKILL.md" ]; then err "skill $name: no SKILL.md"; continue; fi
-                frontmatter=$(tr -d '\r' < "$s/SKILL.md" | awk 'NR==1{if ($0 !~ /^---[[:space:]]*$/) exit; next} /^---[[:space:]]*$/{exit} {print}')
-                if [ -z "$frontmatter" ]; then err "skill $name: missing YAML frontmatter"; continue; fi
-                fm_name=$(printf '%s\n' "$frontmatter" | sed -n 's/^name:[[:space:]]*//p' | head -n1 | sed 's/[[:space:]]*$//; s/^"\(.*\)"$/\1/; s/^'\'''\(.*\)'\'''$/\1/')
+                parsed=$(awk '
+                  { gsub(/\r/, "") }
+                  NR == 1 { if ($0 !~ /^---[[:space:]]*$/) exit; has_fm = 1; next }
+                  /^---[[:space:]]*$/ { exit }
+                  $0 ~ /^name:/ {
+                    n = substr($0, 7)
+                    gsub(/^[[:space:]]+|[[:space:]]+$/, "", n)
+                    sq = sprintf("%c", 39)
+                    gsub("^[\" " sq "]+|[\" " sq "]+$", "", n)
+                    has_name = 1
+                  }
+                  $0 ~ /^description:/ { has_desc = 1 }
+                  # 区切りは空白以外の文字を使う: IFS の空白は連続すると潰れて
+                  # 空の description が後続フィールドをずらすため。
+                  END { printf "%s|%s|%s|%s", has_fm, has_name, has_desc, n }
+                ' "$s/SKILL.md")
+                IFS='|' read -r has_fm has_name has_desc fm_name <<< "$parsed" || :
+                if [ "$has_fm" != 1 ]; then
+                  err "skill $name: missing YAML frontmatter"
+                  continue
+                fi
+                [ "$has_name" = 1 ] || err "skill $name: no name in frontmatter"
                 [ "$fm_name" = "$name" ] || err "skill $name: frontmatter name differs from directory name (got: '$fm_name')"
-                printf '%s\n' "$frontmatter" | grep -q '^description:' || err "skill $name: no description"
+                [ "$has_desc" = 1 ] || err "skill $name: no description"
               done
 
               for e in "$root"/extensions/*; do
