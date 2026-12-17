@@ -1,5 +1,37 @@
 {
   "nodes": {
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796405336,
+        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797499423,
+        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797256537,
@@ -79,11 +111,47 @@
     },
     "root": {
       "inputs": {
+        "anthropic-skills": "anthropic-skills",
+        "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs",
         "omp-throughput": "omp-throughput",
         "pi-better-render": "pi-better-render",
         "pi-subagents": "pi-subagents",
-        "pi-web-access": "pi-web-access"
+        "pi-web-access": "pi-web-access",
+        "superpowers": "superpowers",
+        "vercel-labs-skills": "vercel-labs-skills"
+      }
+    },
+    "superpowers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797033615,
+        "narHash": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
+        "owner": "obra",
+        "repo": "superpowers",
+        "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obra",
+        "repo": "superpowers",
+        "type": "github"
+      }
+    },
+    "vercel-labs-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797484263,
+        "narHash": "sha256-hP0nOz+8+0mUSitm4IMroNaSDjdJkxFfe4eko9CtU8c=",
+        "owner": "vercel-labs",
+        "repo": "skills",
+        "rev": "97dc068369c333513f644050f39315cb745d73d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "repo": "skills",
+        "type": "github"
       }
     }
   },

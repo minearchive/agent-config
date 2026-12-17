@@ -56,5 +56,35 @@ in
   # 全agent共通のskill: SKILL.md を持つディレクトリ
   skills = [
     # ./skills/foo
+
+    # anthropics/skills (公式)
+    "${inputs.anthropic-skills}/skills/skill-creator"
+    "${inputs.anthropic-skills}/skills/mcp-builder"
+    "${inputs.anthropic-skills}/skills/docx"
+    "${inputs.anthropic-skills}/skills/pdf"
+
+    # mattpocock/skills
+    "${inputs.mattpocock-skills}/skills/productivity/grill-me"
+
+    # vercel-labs/skills
+    "${inputs.vercel-labs-skills}/skills/find-skills"
+
+    # obra/superpowers
+    # using-superpowers は「どんな発話でも必ずskillを呼べ」と強制するため除外。
+    # diagnosing-superpowers は superpowers 自体の不具合調査用なので除外。
+    # 必要になったらこの一覧に1行足すだけ。
+    "${inputs.superpowers}/skills/brainstorming"
+    "${inputs.superpowers}/skills/dispatching-parallel-agents"
+    "${inputs.superpowers}/skills/executing-plans"
+    "${inputs.superpowers}/skills/finishing-a-development-branch"
+    "${inputs.superpowers}/skills/receiving-code-review"
+    "${inputs.superpowers}/skills/requesting-code-review"
+    "${inputs.superpowers}/skills/subagent-driven-development"
+    "${inputs.superpowers}/skills/systematic-debugging"
+    "${inputs.superpowers}/skills/test-driven-development"
+    "${inputs.superpowers}/skills/using-git-worktrees"
+    "${inputs.superpowers}/skills/verification-before-completion"
+    "${inputs.superpowers}/skills/writing-plans"
+    "${inputs.superpowers}/skills/writing-skills"
   ];
 }
