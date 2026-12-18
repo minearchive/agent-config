@@ -93,6 +93,22 @@
         "type": "github"
       }
     },
+    "pi-swarm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797286677,
+        "narHash": "sha256-ENLII+vmT+zVsXAATdQuQajPsPWcavo4qFRujiYtbo4=",
+        "owner": "huggingface",
+        "repo": "pi-swarm",
+        "rev": "6e8b41d9052a0de3997cd9b0ac0feed9468855e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "huggingface",
+        "repo": "pi-swarm",
+        "type": "github"
+      }
+    },
     "pi-web-access": {
       "flake": false,
       "locked": {
@@ -117,6 +133,7 @@
         "omp-throughput": "omp-throughput",
         "pi-better-render": "pi-better-render",
         "pi-subagents": "pi-subagents",
+        "pi-swarm": "pi-swarm",
         "pi-web-access": "pi-web-access",
         "superpowers": "superpowers",
         "vercel-labs-skills": "vercel-labs-skills"

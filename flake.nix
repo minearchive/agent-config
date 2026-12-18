@@ -16,6 +16,10 @@
       url = "github:tintinweb/pi-subagents";
       flake = false;
     };
+    pi-swarm = {
+      url = "github:huggingface/pi-swarm";
+      flake = false;
+    };
     pi-web-access = {
       url = "github:nicobailon/pi-web-access";
       flake = false;

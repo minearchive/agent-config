@@ -47,6 +47,11 @@ in
       npmDepsHash = "sha256-yE7UXUlBXEKaexmRkWcOZn8n2BrLS+CPa9bfV5ArQ8U=";
     })
     (mkNpmExtension {
+      pname = "pi-swarm";
+      src = inputs.pi-swarm;
+      npmDepsHash = "sha256-sphWF3s84BR56PIlUUBW8RMNdudXWZnW3uVuxRFgp9Q=";
+    })
+    (mkNpmExtension {
       pname = "pi-web-access";
       src = inputs.pi-web-access;
       npmDepsHash = "sha256-kmyoh7lvHssAhSBU2qKqk9ElGgm6Z5BZUtBjy1+hri4=";
