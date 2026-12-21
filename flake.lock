@@ -19,11 +19,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797499423,
-        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
+        "lastModified": 1797670499,
+        "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+        "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "type": "github"
       },
       "original": {
@@ -34,11 +34,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797256537,
-        "narHash": "sha256-Cgxxxm9EB9jTt3/FJOT5jAc2Dqi0uwKp9qDfQN5aQyA=",
-        "rev": "898d20eb25585b8c1943adfe41b3da52a14f4575",
+        "lastModified": 1797493581,
+        "narHash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4=",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1142587.898d20eb2558/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -64,11 +64,11 @@
     "pi-better-render": {
       "flake": false,
       "locked": {
-        "lastModified": 1796442310,
-        "narHash": "sha256-y1qcm/99R5PvNwF5UOH4EgBM1UVMjmsl5eMsG/VbPko=",
+        "lastModified": 1797691499,
+        "narHash": "sha256-fEKsYpOI8B12lP3uBp+Eei3S50TpqBeaPNRgT6YBn+A=",
         "owner": "JeffeyChou",
         "repo": "pi-better-render",
-        "rev": "4f9b55b9e31b79fe03d39842183a4f72c27ec75a",
+        "rev": "41bc16a4a27efb50b6df82ad62fc4dbd4614ae84",
         "type": "github"
       },
       "original": {
@@ -80,11 +80,11 @@
     "pi-subagents": {
       "flake": false,
       "locked": {
-        "lastModified": 1797172850,
-        "narHash": "sha256-go/cMmSWcXmHA4kdDP5js1g/E9Qx3EiXZCCxxVzvseo=",
+        "lastModified": 1797468734,
+        "narHash": "sha256-T6nxp5K56PO/zotCiMMEAAkwJtu8BquB5MvqBJV4cJ8=",
         "owner": "tintinweb",
         "repo": "pi-subagents",
-        "rev": "932d68939b89f6c2a2fa05b1e3d880870aa51fc7",
+        "rev": "3516ad06d28baf89ebf087a56aeb33a43b7e9976",
         "type": "github"
       },
       "original": {
@@ -96,11 +96,11 @@
     "pi-swarm": {
       "flake": false,
       "locked": {
-        "lastModified": 1797286677,
-        "narHash": "sha256-ENLII+vmT+zVsXAATdQuQajPsPWcavo4qFRujiYtbo4=",
+        "lastModified": 1797604101,
+        "narHash": "sha256-vT1bF5sBnD6ZJqBsYdbjrx5oWlGf+SyuvWyOrajH1vo=",
         "owner": "huggingface",
         "repo": "pi-swarm",
-        "rev": "6e8b41d9052a0de3997cd9b0ac0feed9468855e4",
+        "rev": "1159f9b546a7af901d20787f75e3ccb56f9a7dbe",
         "type": "github"
       },
       "original": {
@@ -112,11 +112,11 @@
     "pi-web-access": {
       "flake": false,
       "locked": {
-        "lastModified": 1795652279,
-        "narHash": "sha256-g92Z6HdeKAfk9z06OcVCFILmUSN4N0S7UudSvlX6aBY=",
+        "lastModified": 1797468761,
+        "narHash": "sha256-9ObBLnQFzfvq/3s27RGeW+VXwaK5x5Sz9wI8ihLWpRw=",
         "owner": "nicobailon",
         "repo": "pi-web-access",
-        "rev": "4427fb2044adcd176ced091dc82ff787f3b039ff",
+        "rev": "33ee3567650038168ddca0ecaa42e8177eaec29a",
         "type": "github"
       },
       "original": {
@@ -158,11 +158,11 @@
     "vercel-labs-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797484263,
-        "narHash": "sha256-hP0nOz+8+0mUSitm4IMroNaSDjdJkxFfe4eko9CtU8c=",
+        "lastModified": 1797816692,
+        "narHash": "sha256-Omni1VGyTekIZhfdyLZPTdt2t1VFPHQ1uNJ72S23RaE=",
         "owner": "vercel-labs",
         "repo": "skills",
-        "rev": "97dc068369c333513f644050f39315cb745d73d4",
+        "rev": "655814b07d89475f77715f7025e32ea6a34bd9db",
         "type": "github"
       },
       "original": {
