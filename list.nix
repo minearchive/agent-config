@@ -39,7 +39,7 @@ in
     (mkNpmExtension {
       pname = "pi-better-render";
       src = inputs.pi-better-render;
-      npmDepsHash = "sha256-HeSW1vErSVLSCBzqRJGtUwhcuE40uhthzkb8qFlxxhU=";
+      npmDepsHash = "sha256-o/aO5mc1akmt5Zw2V4/oF71pb9Prrz8sI5r9/sMHfQY=";
     })
     (mkNpmExtension {
       pname = "pi-subagents";
@@ -54,7 +54,7 @@ in
     (mkNpmExtension {
       pname = "pi-web-access";
       src = inputs.pi-web-access;
-      npmDepsHash = "sha256-kmyoh7lvHssAhSBU2qKqk9ElGgm6Z5BZUtBjy1+hri4=";
+      npmDepsHash = "sha256-Pe+FZsMjj0pQ8WRorITJAmOnE8CY8va19oWDRqcRHkE=";
     })
   ];
 
