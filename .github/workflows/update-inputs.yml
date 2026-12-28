@@ -1,0 +1,80 @@
+name: update-inputs
+
+# Update flake.lock and list.nix npmDepsHash together, verify with flake check,
+# and push straight to main. Runs before dotfiles' Dependabot (~11:11 UTC).
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-inputs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Update inputs and recompute npmDepsHash
+        run: |
+          set -euo pipefail
+          nix flake update
+          nix flake archive --json . > "$RUNNER_TEMP/inputs.json"
+
+          python3 - <<'EOF'
+          import json, os, re, subprocess
+
+          with open("list.nix") as f:
+              text = f.read()
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "inputs.json")) as f:
+              paths = json.load(f)["inputs"]
+
+          prefetch = (
+              subprocess.check_output(
+                  ["nix", "build", "--no-link", "--print-out-paths", "nixpkgs#prefetch-npm-deps"]
+              ).decode().strip()
+              + "/bin/prefetch-npm-deps"
+          )
+          pattern = re.compile(
+              r'(pname = "([^"]+)";\s*src = inputs\.([a-zA-Z0-9_-]+);\s*npmDepsHash = ")[^"]*(";)'
+          )
+
+          def replace(m):
+              lockfile = f"{paths[m.group(3)]['path']}/package-lock.json"
+              h = subprocess.check_output([prefetch, lockfile]).decode().strip()
+              print(f"{m.group(2)}: {h}")
+              return m.group(1) + h + m.group(4)
+
+          new_text, n = pattern.subn(replace, text)
+          assert n > 0, "no npmDepsHash entries found in list.nix"
+          with open("list.nix", "w") as f:
+              f.write(new_text)
+          EOF
+
+      # GITHUB_TOKEN の push では push イベントの CI が起動しないため、ここで検証してから push する
+      - name: Verify and push if changed
+        run: |
+          set -euo pipefail
+          nix fmt
+          nix flake check -L
+
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.lock list.nix
+          git commit -m "update flake inputs and npmDepsHash"
+          git push origin HEAD:main
