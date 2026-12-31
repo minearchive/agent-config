@@ -54,7 +54,7 @@ in
     (mkNpmExtension {
       pname = "pi-web-access";
       src = inputs.pi-web-access;
-      npmDepsHash = "sha256-Pe+FZsMjj0pQ8WRorITJAmOnE8CY8va19oWDRqcRHkE=";
+      npmDepsHash = "sha256-aERk89ZhgYGJxoj1qkfbXSJsJiqRueKtneC8THQZmPI=";
     })
   ];
 

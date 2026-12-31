@@ -112,11 +112,11 @@
     "pi-web-access": {
       "flake": false,
       "locked": {
-        "lastModified": 1797878199,
-        "narHash": "sha256-OXdRaHRXu6lvlChcZuQME2xvTSpBLkZcMrghMmzoCI0=",
+        "lastModified": 1798731138,
+        "narHash": "sha256-FI9gsKORd9AlN/7aKbkxnlYDIoyTUl9jYUtFIXxRYuE=",
         "owner": "nicobailon",
         "repo": "pi-web-access",
-        "rev": "6c61f34733305c11d36a37fd0201cd5f11222060",
+        "rev": "2da3371ac8f83ac2f530263ba148968ed3a7207b",
         "type": "github"
       },
       "original": {
